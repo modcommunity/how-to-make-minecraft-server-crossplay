@@ -34,6 +34,7 @@ Geyser is a bridge that translates between the two editions of Minecraft. It mak
     - [Linking Java and Bedrock Accounts](#linking-java-and-bedrock-accounts)
     - [Bedrock Players & Java Mods](#bedrock-players--java-mods)
     - [Things That Cannot Share the Port](#things-that-cannot-share-the-port)
+- [Managing Your Server With The GameSpice App (Experimental)](#managing-your-server-with-the-gamespice-app-experimental)
 - [See Also](#see-also)
 - [Conclusion](#conclusion)
 
@@ -292,6 +293,28 @@ Geyser translates the **vanilla** network protocol that Minecraft uses. It does 
 
 ### Things That Cannot Share the Port
 Anything else on your server that wants UDP on the same port will conflict with Geyser. The common ones are voice chat plugins (Simple Voice Chat in particular) and the Minecraft Query protocol. They must run on their **own port**.
+
+## Managing Your Server With The GameSpice App (Experimental)
+[**GameSpice**](https://gamespice.net) is our **open source** gaming platform (games, mods, servers and addons), and the [GameSpice App](https://gamespice.net/app) is its desktop home for Windows, Linux and macOS. The source is on [GitHub](https://github.com/gamespice-platform/app) under GPL-3.0.
+
+**EXPERIMENTAL** - The app is partially tested and only some games have been tried. Use it next to your usual tools, not instead of them.
+
+**Install** - On Linux, run this (no root needed). On Windows and macOS, download the installer from the [releases page](https://github.com/gamespice-platform/app/releases).
+
+```bash
+curl -fsSL https://gamespice.net/install.sh | sh
+```
+
+| Feature | What it does for this server |
+| ------- | ---- |
+| Server browser | Shows players and latency measured from your own machine. For Minecraft it uses the Java Edition status ping over TCP. |
+| RCON | Remote console with command history and logging, commands to several servers at once, and scheduled commands. It speaks Source-style RCON, which Minecraft's `enable-rcon` also uses, but we have not tested it against Minecraft. |
+
+Minecraft is in the app's supported list, but that is for managing mods on your own PC. It does not install Geyser or Floodgate for you, so follow the steps above for those.
+
+The browser pings your **Java** port (TCP `25565` by default), not Geyser's Bedrock UDP port `19132`. A server showing as online there tells you the Java side works, not that Bedrock players can connect. Listing Bedrock servers is untested.
+
+Found a bug? Please report it in the [issue tracker](https://github.com/gamespice-platform/app/issues).
 
 ## See Also
 - [How To Install A Minecraft Server (Java Edition)](https://moddingcommunity.com/blog/)
